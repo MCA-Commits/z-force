@@ -1,12 +1,14 @@
 ### 🌱**Personal Carbon \& Electricity Footprint Estimator**
 
+Team Members :
+ 
+Abisekalathan - 4 
+Dharaneesh - 17
+Karthekan - 37
+Vishwanth - 117
 
 
 #### \## 📌Project Overview 
-CHANGE BY OVIYA
-Change by dinesh
-change by dharshana
-change by dharaneesh
 
 The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and carbon footprint.
 
