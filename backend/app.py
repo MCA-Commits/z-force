@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import json
+import math
 import os
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,8 @@ def _number(
         raise APIError(f"{field} must be a number")
 
     number = float(value)
+    if not math.isfinite(number):
+        raise APIError(f"{field} must be a finite number")
     if number < minimum or (maximum is not None and number > maximum):
         if maximum is None:
             raise APIError(f"{field} must be at least {minimum}")
@@ -59,6 +62,12 @@ def calculate_appliances(
             raise APIError(f"{prefix}.name must be a non-empty string")
 
         watts = _number(appliance.get("watts"), f"{prefix}.watts", maximum=100_000)
+        quantity = _number(
+            appliance.get("quantity", appliance.get("qty", 1)),
+            f"{prefix}.quantity",
+            minimum=1,
+            maximum=100,
+        )
         hours = _number(
             appliance.get("hours"),
             f"{prefix}.hours",
@@ -70,7 +79,7 @@ def calculate_appliances(
             minimum=1,
             maximum=31,
         )
-        monthly_kwh = watts * hours * days / 1000
+        monthly_kwh = watts * quantity * hours * days / 1000
         monthly_cost = monthly_kwh * tariff
         emissions = monthly_kwh * emission_factor
 
@@ -78,6 +87,7 @@ def calculate_appliances(
             {
                 "name": name.strip(),
                 "watts": watts,
+                "quantity": quantity,
                 "hours_per_day": hours,
                 "days_per_month": days,
                 "monthly_kwh": round(monthly_kwh, 3),
@@ -136,9 +146,9 @@ def analyze_bill(
     tariff: float,
     emission_factor: float,
 ) -> dict[str, Any]:
-    if "monthly_kwh" in payload:
+    if "monthly_kwh" in payload or "units" in payload:
         monthly_kwh = _number(
-            payload["monthly_kwh"],
+            payload.get("monthly_kwh", payload.get("units")),
             "monthly_kwh",
             minimum=0,
             maximum=100_000,
@@ -150,6 +160,8 @@ def analyze_bill(
             minimum=0,
             maximum=10_000_000,
         )
+        if tariff <= 0:
+            raise APIError("tariff must be greater than zero when using bill_amount")
         monthly_kwh = bill_amount / tariff
     else:
         raise APIError("provide either monthly_kwh or bill_amount")
@@ -211,7 +223,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         tariff = _number(
             payload.get("tariff", DEFAULT_TARIFF),
             "tariff",
-            minimum=0.01,
+            minimum=0,
             maximum=1_000,
         )
         emission_factor = _number(
@@ -223,11 +235,16 @@ class RequestHandler(BaseHTTPRequestHandler):
         return tariff, emission_factor
 
     def do_OPTIONS(self) -> None:
-        self._send_json(HTTPStatus.NO_CONTENT, {})
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path
-        if path == "/health":
+        if path in ("/health", "/api/health"):
             self._send_json(
                 HTTPStatus.OK,
                 {"status": "ok", "service": "carbon-footprint-api"},
@@ -240,8 +257,10 @@ class RequestHandler(BaseHTTPRequestHandler):
                     "name": "Personal Carbon and Electricity Footprint Estimator",
                     "endpoints": {
                         "GET /health": "API health check",
+                        "GET /api/health": "API health check",
                         "POST /api/calculate": "Calculate appliance usage",
                         "POST /api/analyze-bill": "Analyze monthly usage or bill",
+                        "POST /api/analyze": "Calculate appliances or analyze a bill",
                     },
                 },
             )
@@ -262,8 +281,14 @@ class RequestHandler(BaseHTTPRequestHandler):
                     tariff,
                     emission_factor,
                 )
-            elif path == "/api/analyze-bill":
+            elif path in ("/api/analyze-bill", "/api/analyze") and "appliances" not in payload:
                 result = analyze_bill(payload, tariff, emission_factor)
+            elif path == "/api/analyze" and "appliances" in payload:
+                result = calculate_appliances(
+                    payload.get("appliances"),
+                    tariff,
+                    emission_factor,
+                )
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -297,5 +322,3 @@ def run() -> None:
 if __name__ == "__main__":
     run()
 
-
-#end of proj
