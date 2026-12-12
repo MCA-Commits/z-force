@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate household electricity consumption, costs and carbon emissions.">
+  <title>EcoTrack | Personal Carbon & Electricity Footprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">e</span>
+        <span><strong>ecotrack</strong><small>ENERGY INSIGHTS</small></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#appliances" data-section="appliances"><span>⌁</span> Appliance calculator</a>
+        <a class="nav-link" href="#analytics" data-section="analytics"><span>▥</span> Energy analytics</a>
+        <a class="nav-link" href="#bill" data-section="bill"><span>▤</span> Bill analyzer</a>
+        <a class="nav-link" href="#recommendations" data-section="recommendations"><span>✳</span> Recommendations</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="eco-note"><span class="eco-note-icon">✦</span><strong>Small changes matter.</strong><p>Understand your energy habits and make informed choices.</p></div>
+        <div class="sidebar-footer">PERSONAL ENERGY ESTIMATOR<br><span>Educational project</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">HOUSEHOLD ENERGY OVERVIEW</p><h1>Good day <span class="wave">✦</span></h1></div>
+        <div class="topbar-right"><span class="live-dot"></span><span>Local estimate</span><div class="avatar">E</div></div>
+      </header>
+
+      <section class="page-section" id="overview">
+        <div class="welcome-panel">
+          <div><p class="eyebrow light">YOUR ENERGY, MADE VISIBLE</p><h2>Make every unit<br>count.</h2><p>Track appliance usage, estimate your electricity costs and understand your household carbon footprint.</p><a href="#appliances" class="button button-light">Calculate usage <span>→</span></a></div>
+          <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="art-caption">USE LESS<br>WASTE LESS</div></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your estimated footprint</h2></div><span class="period-tag">Based on your appliance entries</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon mint">ϟ</span><span class="metric-label">MONTHLY ENERGY</span></div><div class="metric-value"><span id="totalEnergy">0.0</span><small>kWh</small></div><p class="metric-foot">Estimated monthly consumption</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon amber">₹</span><span class="metric-label">ESTIMATED BILL</span></div><div class="metric-value"><small>₹</small><span id="totalCost">0</span></div><p class="metric-foot">Using your configured tariff</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon green">♧</span><span class="metric-label">CARBON EMISSIONS</span></div><div class="metric-value"><span id="totalCarbon">0.0</span><small>kg CO₂</small></div><p class="metric-foot">Estimated monthly emissions</p></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon lavender">⌂</span><span class="metric-label">APPLIANCES</span></div><div class="metric-value"><span id="applianceCount">0</span></div><p class="metric-foot">Appliances being tracked</p></article>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="appliances">
+        <div class="section-heading"><div><p class="eyebrow">ENERGY INPUT</p><h2>Appliance calculator</h2><p class="section-description">Add the appliances you use to estimate their electricity consumption.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel">
+            <div class="panel-heading"><div><h3>Add an appliance</h3><p>Enter its rated power and average daily usage.</p></div><span class="panel-symbol">＋</span></div>
+            <form id="applianceForm">
+              <div class="form-grid">
+                <label class="field full"><span>Appliance name</span><input id="applianceName" type="text" placeholder="e.g. Ceiling fan" required maxlength="40"></label>
+                <label class="field"><span>Power rating (Watts)</span><input id="power" type="number" min="1" max="10000" placeholder="75" required></label>
+                <label class="field"><span>Quantity</span><input id="quantity" type="number" min="1" max="100" value="1" required></label>
+                <label class="field"><span>Hours used per day</span><input id="hours" type="number" min="0.1" max="24" step="0.1" placeholder="8" required></label>
+                <label class="field"><span>Days used per month</span><input id="days" type="number" min="1" max="31" value="30" required></label>
+              </div>
+              <button class="button button-primary full-button" type="submit" id="submitAppliance">Add appliance <span>＋</span></button>
+              <button class="text-button hidden" type="button" id="cancelEdit">Cancel editing</button>
+            </form>
+            <p class="form-hint">Calculation: Watts × quantity × hours × days ÷ 1,000.</p>
+          </article>
+          <article class="panel settings-panel">
+            <div class="panel-heading"><div><h3>Estimate settings</h3><p>Adjust these values to match your location.</p></div><span class="panel-symbol">⚙</span></div>
+            <label class="field"><span>Electricity tariff (₹ per kWh)</span><input id="tariff" type="number" min="0" step="0.01" value="8"></label>
+            <label class="field"><span>Grid emission factor (kg CO₂ per kWh)</span><input id="emissionFactor" type="number" min="0" step="0.001" value="0.716"></label>
+            <div class="settings-note"><span>ⓘ</span><p>Default values are illustrative. Update them using your electricity provider's tariff and a suitable regional grid emission factor.</p></div>
+            <button class="button button-outline full-button" id="updateSettings" type="button">Apply settings</button>
+          </article>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading table-heading"><div><h3>Your appliances</h3><p id="tableSubtext">No appliances added yet.</p></div><button class="button button-quiet" id="clearAll" type="button">Clear all</button></div>
+          <div class="table-wrap"><table><thead><tr><th>APPLIANCE</th><th>POWER</th><th>QTY</th><th>HOURS / DAY</th><th>MONTHLY kWh</th><th>ACTIONS</th></tr></thead><tbody id="applianceTable"><tr class="empty-row"><td colspan="6">Add your first appliance to see the breakdown here.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page-section content-section" id="analytics">
+        <div class="section-heading"><div><p class="eyebrow">UNDERSTAND YOUR USAGE</p><h2>Energy analytics</h2><p class="section-description">See which appliances contribute most to your estimated consumption.</p></div></div>
+        <div class="chart-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Consumption by appliance</h3><p>Estimated monthly energy in kWh</p></div></div><div class="chart-container"><canvas id="usageChart" aria-label="Bar chart of appliance consumption"></canvas><p class="chart-empty" id="usageEmpty">Add appliances to generate your chart.</p></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Energy share</h3><p>Share of total monthly consumption</p></div></div><div class="chart-container doughnut-container"><canvas id="shareChart" aria-label="Doughnut chart of energy share"></canvas><p class="chart-empty" id="shareEmpty">Your energy breakdown will appear here.</p></div></article>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="bill">
+        <div class="section-heading"><div><p class="eyebrow">COMPARE YOUR BILL</p><h2>Electricity bill analyzer</h2><p class="section-description">Compare your actual bill with the estimate from the appliances entered above.</p></div></div>
+        <div class="two-column">
+          <article class="panel form-panel"><div class="panel-heading"><div><h3>Enter bill details</h3><p>Use the units and amount shown on your bill.</p></div><span class="panel-symbol">▤</span></div>
+            <form id="billForm"><label class="field"><span>Billed units (kWh)</span><input id="billUnits" type="number" min="0" step="0.1" placeholder="e.g. 250" required></label><label class="field"><span>Bill amount (₹)</span><input id="billAmount" type="number" min="0" step="0.01" placeholder="e.g. 1800" required></label><button class="button button-primary full-button" type="submit">Analyze bill <span>→</span></button></form>
+          </article>
+          <article class="panel bill-result" id="billResult"><div class="result-placeholder"><span class="large-symbol">↗</span><h3>Your comparison will appear here</h3><p>Enter your bill details to compare actual usage with your appliance estimate.</p></div></article>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="recommendations">
+        <div class="section-heading"><div><p class="eyebrow">PRACTICAL NEXT STEPS</p><h2>Energy-saving ideas</h2><p class="section-description">General suggestions to help you review everyday electricity habits.</p></div></div>
+        <div class="recommendation-grid" id="recommendationList">
+          <article class="recommendation-card"><span class="rec-icon">☼</span><div><h3>Make use of daylight</h3><p>Open curtains during the day when natural light is sufficient.</p></div></article>
+          <article class="recommendation-card"><span class="rec-icon">ϟ</span><div><h3>Switch off idle appliances</h3><p>Turn off lights, fans and devices when they are not needed.</p></div></article>
+          <article class="recommendation-card"><span class="rec-icon">❄</span><div><h3>Review cooling settings</h3><p>Use fans and air conditioning thoughtfully, based on comfort and conditions.</p></div></article>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>ecotrack · Personal Carbon & Electricity Footprint Estimator</span><span>Estimates are informational, not official bill calculations.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/recommendations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
