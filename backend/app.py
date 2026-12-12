@@ -1,7 +1,6 @@
 """Backend API for the Personal Carbon and Electricity Footprint Estimator."""
 
 from __future__ import annotations
-import math
 import json
 import os
 from http import HTTPStatus
