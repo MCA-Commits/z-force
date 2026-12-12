@@ -170,22 +170,7 @@ The application allows users to:
 
 
 
-\## 👨‍💻Developer
 
-
-
-\*\*Abisekalathan\*\*
-
-\*\*Karthekan\*\*
-
-\*\*Dharaneesh\*\*
-
-\*\*Vishwanth\*\*
-
-\*\*kartheeeeeeeeeeee\*\*
-
-\*\* hiiii\*\*\
-Full Stack Developer
 
 
 
