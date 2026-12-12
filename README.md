@@ -1,11 +1,11 @@
 ### 🌱**Personal Carbon \& Electricity Footprint Estimator**
 
 Team Members :
- 
-Abisekalathan - 4 
-Dharaneesh - 17
-Karthekan - 37
-Vishwanth - 117
+
+\ Abisekalathan - 4 
+\ Dharaneesh - 17
+\ Karthekan - 37
+\ Vishwanth - 117
 
 
 #### \## 📌Project Overview 
