@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 DEFAULT_TARIFF = float(os.getenv("ELECTRICITY_TARIFF", "8.0"))
 DEFAULT_EMISSION_FACTOR = float(
-    os.getenv("GRID_EMISSION_FACTOR", "0.82")
+    os.getenv("GRID_EMISSION_FACTOR", "0.716")
 )  # kg CO2 per kWh
 MAX_BODY_BYTES = 100_000
 
@@ -61,20 +61,26 @@ def calculate_appliances(
         if not isinstance(name, str) or not name.strip():
             raise APIError(f"{prefix}.name must be a non-empty string")
 
-        watts = _number(appliance.get("watts"), f"{prefix}.watts", maximum=100_000)
+        watts = _number(
+            appliance.get("watts", appliance.get("power")),
+            f"{prefix}.power",
+            maximum=10_000,
+        )
         quantity = _number(
             appliance.get("quantity", appliance.get("qty", 1)),
             f"{prefix}.quantity",
             minimum=1,
             maximum=100,
         )
+        if not quantity.is_integer():
+            raise APIError(f"{prefix}.quantity must be a whole number")
         hours = _number(
-            appliance.get("hours"),
+            appliance.get("hours", appliance.get("hours_per_day")),
             f"{prefix}.hours",
             maximum=24,
         )
         days = _number(
-            appliance.get("days", 30),
+            appliance.get("days", appliance.get("days_per_month", 30)),
             f"{prefix}.days",
             minimum=1,
             maximum=31,
@@ -153,9 +159,9 @@ def analyze_bill(
             minimum=0,
             maximum=100_000,
         )
-    elif "bill_amount" in payload:
+    elif "bill_amount" in payload or "amount" in payload:
         bill_amount = _number(
-            payload["bill_amount"],
+            payload.get("bill_amount", payload.get("amount")),
             "bill_amount",
             minimum=0,
             maximum=10_000_000,
@@ -166,7 +172,7 @@ def analyze_bill(
     else:
         raise APIError("provide either monthly_kwh or bill_amount")
 
-    return {
+    result = {
         "totals": {
             "monthly_kwh": round(monthly_kwh, 3),
             "monthly_cost": round(monthly_kwh * tariff, 2),
@@ -178,6 +184,20 @@ def analyze_bill(
         },
         "recommendations": build_recommendations([], monthly_kwh),
     }
+    if "bill_amount" in payload or "amount" in payload:
+        bill_amount = _number(
+            payload.get("bill_amount", payload.get("amount")),
+            "bill_amount",
+            minimum=0,
+            maximum=10_000_000,
+        )
+        result["bill"] = {
+            "amount": round(bill_amount, 2),
+            "average_rate_per_kwh": (
+                round(bill_amount / monthly_kwh, 2) if monthly_kwh > 0 else None
+            ),
+        }
+    return result
 
 
 class RequestHandler(BaseHTTPRequestHandler):
