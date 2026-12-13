@@ -169,3 +169,39 @@ The application allows users to:
 
 This project is developed for educational and practical purposes.
 
+
+```
+z-force
+├─ backend
+│  └─ app.py
+├─ frontend
+│  ├─ css
+│  │  ├─ responsive.css
+│  │  └─ style.css
+│  ├─ index.html
+│  └─ js
+│     ├─ api.js
+│     ├─ calculator.js
+│     ├─ charts.js
+│     ├─ main.js
+│     └─ recommendations.js
+└─ README.md
+
+```
+
+## Running locally
+
+Start the backend from the project root:
+
+```powershell
+python backend/app.py
+```
+
+In a second terminal, serve the frontend:
+
+```powershell
+python -m http.server 8000 --directory frontend
+```
+
+Open `http://localhost:8000` in your browser. The backend API runs at
+`http://127.0.0.1:5000`.

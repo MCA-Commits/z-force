@@ -1,6 +1,7 @@
 """Backend API for the Personal Carbon and Electricity Footprint Estimator."""
 
 from __future__ import annotations
+
 import json
 import os
 from http import HTTPStatus
@@ -169,7 +170,7 @@ def analyze_bill(
 
 
 class RequestHandler(BaseHTTPRequestHandler):
-    server_version = "CarbonFootprintAPI/1.0"
+    server_version = "CarbonFootprintAPI/1.1"
 
     def _send_json(
         self,
@@ -262,15 +263,15 @@ class RequestHandler(BaseHTTPRequestHandler):
                     tariff,
                     emission_factor,
                 )
+                self._send_json(HTTPStatus.OK, result)
             elif path == "/api/analyze-bill":
                 result = analyze_bill(payload, tariff, emission_factor)
+                self._send_json(HTTPStatus.OK, result)
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
                     {"error": "endpoint not found"},
                 )
-                return
-            self._send_json(HTTPStatus.OK, result)
         except APIError as error:
             self._send_json(
                 HTTPStatus.BAD_REQUEST,
@@ -296,6 +297,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-
-
-#end of proj
