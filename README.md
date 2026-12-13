@@ -1,4 +1,4 @@
-### 🌱**Personal Electricity Footprint Estimator**
+### 🌱**Personal Carbon \& Electricity Footprint Estimator**
 
 Team Members :
 
@@ -10,17 +10,15 @@ Vishwanth - 26MCR117
 
 #### \## 📌Project Overview 
 
-The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption  footprint.
+The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and carbon footprint.
 
 
 
 Many households struggle to identify which appliances and daily habits contribute most to their electricity bills and environmental impact. This project addresses that problem by providing an easy-to-use calculator and electricity bill analyzer that generates meaningful insights and actionable recommendations.
 
+---
 
-
-#### \## 🎯Problem Statement
-
-
+## 🎯 Problem Statement
 
 Households want to reduce electricity expenses and environmental impact but often lack clear information about:
 
@@ -28,15 +26,13 @@ Households want to reduce electricity expenses and environmental impact but ofte
 
 \- How daily appliance usage affects monthly electricity bills.
 
-\- How much  electricity consumption.
+\- How much carbon emission is associated with their electricity consumption.
 
 \- What changes can help reduce energy consumption and costs.
 
+---
 
-
-#### \## 💡Proposed Solution
-
-
+## 💡 Proposed Solution
 
 The application allows users to:
 
@@ -48,7 +44,7 @@ The application allows users to:
 
 \- Analyze electricity bill details.
 
-\- Estimate  electricity consumption.
+\- Estimate carbon emissions based on electricity consumption.
 
 \- Visualize energy usage through interactive charts.
 
@@ -61,6 +57,8 @@ The application allows users to:
 
 
 ###### \### Frontend
+
+\- React.js / Vue.js
 
 \- HTML5
 
@@ -94,41 +92,30 @@ The application allows users to:
 
 \- \*\*Monthly Cost Estimation:\*\* Calculate approximate monthly electricity expenses.
 
-\- \*\*Carbon Footprint Estimation:\*\* 
+\- \*\*Carbon Footprint Estimation:\*\* Estimate carbon emissions from electricity consumption.
 
 \- \*\*Interactive Dashboard:\*\* Display energy consumption and costs using charts.
 
 \- \*\*Energy-Saving Recommendations:\*\* Suggest practical ways to reduce electricity usage and expenses.
 
+---
 
+## ⚙️ How It Works
 
-###### \## ⚙️How It Works
+1. Users enter appliance details, including wattage, quantity, daily usage hours, and days per month.
+2. The application calculates monthly electricity consumption (`kWh`).
+3. It estimates monthly electricity costs and CO₂ emissions using configurable tariff and emission factors.
+4. Chart.js displays consumption and energy share comparisons.
+5. Users can compare their actual electricity bill and view actionable energy-saving suggestions.
 
+---
 
+## 📊 Calculation Method
 
-1\. Users enter appliance details, including wattage and daily usage hours.
-
-2\. The system calculates electricity consumption.
-
-3\. Python and Pandas process and analyze the relevant data.
-
-4\. The application estimates electricity costs and carbon emissions.
-
-5\. Chart.js displays consumption and cost comparisons.
-
-6\. Users receive actionable energy-saving suggestions.
-
-
-
-###### \## 📊Calculation Method
-
-
-
-\*\*Electricity Consumption:\*\*
-
-
-
-`Energy (kWh) = (Power (Watts) × Usage Hours) / 1000`
+**Electricity Consumption:**
+```text
+Energy (kWh) = (Power (Watts) × Quantity × Usage Hours × Days) / 1000
+```
 
 
 
@@ -137,6 +124,14 @@ The application allows users to:
 
 
 `Monthly Cost = Monthly Energy Consumption × Electricity Tariff`
+
+
+
+\*\*Estimated Carbon Emissions:\*\*
+
+
+
+`Carbon Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor`
 
 
 
@@ -163,12 +158,14 @@ The application allows users to:
 
 
 
+
+
+
 \## 📄License
 
 
 
 This project is developed for educational and practical purposes.
-
 
 ```
 z-force
