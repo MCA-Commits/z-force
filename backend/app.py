@@ -1,5 +1,5 @@
 """Backend API for the Personal Carbon and Electricity Footprint Estimator."""
-
+#this is still under development and not yet ready for production use. It is intended to be used as a backend for the frontend application, but it can also be used as a standalone API.
 from __future__ import annotations
 
 import json
