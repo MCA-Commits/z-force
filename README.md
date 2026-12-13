@@ -1,4 +1,4 @@
-# 🌱 Personal Carbon & Electricity Footprint Estimator
+# 🌱 Personal Electricity Footprint Estimator
 
 **Live Demo:** https://mca-commits.github.io/z-force/frontend/
 
@@ -12,7 +12,7 @@
 
 ## 📌 Project Overview
 
-The **Personal Carbon & Electricity Footprint Estimator (EcoTrack)** is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and carbon footprint.
+The **Personal Electricity Footprint Estimator (EcoTrack)** is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and environmental footprint.
 
 Many households struggle to identify which appliances and daily habits contribute most to their electricity bills and environmental impact. This project addresses that problem by providing an easy-to-use calculator and electricity bill analyzer that generates meaningful insights and actionable recommendations.
 
@@ -23,7 +23,7 @@ Many households struggle to identify which appliances and daily habits contribut
 Households want to reduce electricity expenses and environmental impact but often lack clear information about:
 - Which appliances consume the most electricity.
 - How daily appliance usage affects monthly electricity bills.
-- How much carbon emission is associated with their electricity consumption.
+- How much CO₂ emission is associated with their electricity consumption.
 - What changes can help reduce energy consumption and costs.
 
 ---
@@ -35,7 +35,7 @@ The application allows users to:
 - Calculate estimated electricity consumption in kWh.
 - Estimate monthly electricity expenses.
 - Analyze electricity bill details.
-- Estimate carbon emissions based on electricity consumption.
+- Estimate CO₂ emissions based on electricity consumption.
 - Visualize energy usage through interactive charts.
 - Receive personalized energy-saving recommendations.
 
@@ -83,7 +83,7 @@ z-force/
 - **Appliance Usage Calculator:** Estimate electricity consumption based on appliance power ratings, quantity, and usage hours.
 - **Electricity Bill Analyzer:** Compare actual billed units and amounts against appliance estimates.
 - **Monthly Cost Estimation:** Calculate approximate monthly electricity expenses using configurable tariffs.
-- **Carbon Footprint Estimation:** Estimate monthly CO₂ emissions from electricity consumption.
+- **CO₂ Emissions Estimation:** Estimate monthly CO₂ emissions from electricity consumption.
 - **Interactive Dashboard:** Display energy consumption and appliance share using Chart.js charts.
 - **Energy-Saving Recommendations:** Suggest practical ways to reduce electricity usage and expenses.
 
@@ -111,9 +111,9 @@ Energy (kWh) = (Power (Watts) × Quantity × Usage Hours × Days) / 1000
 Monthly Cost = Monthly Energy Consumption × Electricity Tariff
 ```
 
-**Estimated Carbon Emissions:**
+**Estimated CO₂ Emissions:**
 ```text
-Carbon Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor
+CO₂ Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor
 ```
 
 *Note: Electricity tariffs and grid emission factors are configurable in the Estimate Settings panel according to the user's location.*
