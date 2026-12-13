@@ -1,6 +1,7 @@
 """Backend API for the Personal Carbon and Electricity Footprint Estimator."""
 
 from __future__ import annotations
+
 import json
 import math
 import os
@@ -64,6 +65,7 @@ def calculate_appliances(
         watts = _number(
             appliance.get("watts", appliance.get("power")),
             f"{prefix}.power",
+            minimum=0.01,
             maximum=10_000,
         )
         quantity = _number(
@@ -77,6 +79,7 @@ def calculate_appliances(
         hours = _number(
             appliance.get("hours", appliance.get("hours_per_day")),
             f"{prefix}.hours",
+            minimum=0.01,
             maximum=24,
         )
         days = _number(
@@ -85,6 +88,8 @@ def calculate_appliances(
             minimum=1,
             maximum=31,
         )
+        if not days.is_integer():
+            raise APIError(f"{prefix}.days must be a whole number")
         monthly_kwh = watts * quantity * hours * days / 1000
         monthly_cost = monthly_kwh * tariff
         emissions = monthly_kwh * emission_factor
@@ -172,6 +177,15 @@ def analyze_bill(
     else:
         raise APIError("provide either monthly_kwh or bill_amount")
 
+    bill_amount: float | None = None
+    if "bill_amount" in payload or "amount" in payload:
+        bill_amount = _number(
+            payload.get("bill_amount", payload.get("amount")),
+            "bill_amount",
+            minimum=0,
+            maximum=10_000_000,
+        )
+
     result = {
         "totals": {
             "monthly_kwh": round(monthly_kwh, 3),
@@ -184,13 +198,7 @@ def analyze_bill(
         },
         "recommendations": build_recommendations([], monthly_kwh),
     }
-    if "bill_amount" in payload or "amount" in payload:
-        bill_amount = _number(
-            payload.get("bill_amount", payload.get("amount")),
-            "bill_amount",
-            minimum=0,
-            maximum=10_000_000,
-        )
+    if bill_amount is not None:
         result["bill"] = {
             "amount": round(bill_amount, 2),
             "average_rate_per_kwh": (
@@ -201,7 +209,7 @@ def analyze_bill(
 
 
 class RequestHandler(BaseHTTPRequestHandler):
-    server_version = "CarbonFootprintAPI/1.0"
+    server_version = "CarbonFootprintAPI/1.1"
 
     def _send_json(
         self,
@@ -301,20 +309,24 @@ class RequestHandler(BaseHTTPRequestHandler):
                     tariff,
                     emission_factor,
                 )
-            elif path in ("/api/analyze-bill", "/api/analyze") and "appliances" not in payload:
+            elif path == "/api/analyze-bill":
                 result = analyze_bill(payload, tariff, emission_factor)
-            elif path == "/api/analyze" and "appliances" in payload:
-                result = calculate_appliances(
-                    payload.get("appliances"),
-                    tariff,
-                    emission_factor,
-                )
+            elif path == "/api/analyze":
+                if "appliances" in payload:
+                    result = calculate_appliances(
+                        payload.get("appliances"),
+                        tariff,
+                        emission_factor,
+                    )
+                else:
+                    result = analyze_bill(payload, tariff, emission_factor)
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
                     {"error": "endpoint not found"},
                 )
                 return
+
             self._send_json(HTTPStatus.OK, result)
         except APIError as error:
             self._send_json(
@@ -341,4 +353,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-

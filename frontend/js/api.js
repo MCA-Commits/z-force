@@ -1,5 +1,5 @@
 /* Set API_BASE to your teammate's Flask server address when integration is ready. */
-window.API_BASE = "http://127.0.0.1:5000/api";
+window.API_BASE = "http://127.0.0.1:5000";
 
 window.EnergyAPI = {
   async getHealth() {
@@ -13,7 +13,7 @@ window.EnergyAPI = {
     }
   },
   async analyze(payload) {
-    const response = await fetch(`${window.API_BASE}/analyze`, {
+    const response = await fetch(`${window.API_BASE}/api/analyze-bill`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)

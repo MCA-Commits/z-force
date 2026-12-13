@@ -1,5 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
+
   let appliances = [];
   let editingId = null;
   let tariff = 8;
@@ -12,6 +13,7 @@
 
   function notify(message) {
     const toast = $("toast");
+    if (!toast) return;
     toast.textContent = message;
     toast.classList.add("show");
     clearTimeout(toastTimer);
@@ -34,6 +36,7 @@
 
   function renderTable() {
     const tbody = $("applianceTable");
+    if (!tbody) return;
     if (!appliances.length) {
       tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Add your first appliance to see the breakdown here.</td></tr>';
       return;
@@ -50,7 +53,7 @@
       </tr>`).join("");
   }
 
-  $("applianceForm").addEventListener("submit", event => {
+  $("applianceForm")?.addEventListener("submit", event => {
     event.preventDefault();
     const item = {
       id: editingId || (window.crypto?.randomUUID?.() ?? String(Date.now())),
@@ -81,7 +84,7 @@
     refresh();
   });
 
-  $("applianceTable").addEventListener("click", event => {
+  $("applianceTable")?.addEventListener("click", event => {
     const editId = event.target.dataset.edit;
     const deleteId = event.target.dataset.delete;
     if (editId) {
@@ -95,7 +98,7 @@
       $("days").value = item.days;
       $("submitAppliance").textContent = "Save changes";
       $("cancelEdit").classList.remove("hidden");
-      $("appliances").scrollIntoView({ behavior: "smooth" });
+      $("appliances")?.scrollIntoView({ behavior: "smooth" });
     }
     if (deleteId) {
       appliances = appliances.filter(item => item.id !== deleteId);
@@ -107,15 +110,15 @@
 
   function resetEdit() {
     editingId = null;
-    $("applianceForm").reset();
-    $("quantity").value = 1;
-    $("days").value = 30;
-    $("submitAppliance").innerHTML = 'Add appliance <span>＋</span>';
-    $("cancelEdit").classList.add("hidden");
+    $("applianceForm")?.reset();
+    if ($("quantity")) $("quantity").value = 1;
+    if ($("days")) $("days").value = 30;
+    if ($("submitAppliance")) $("submitAppliance").innerHTML = 'Add appliance <span>＋</span>';
+    $("cancelEdit")?.classList.add("hidden");
   }
-  $("cancelEdit").addEventListener("click", resetEdit);
+  $("cancelEdit")?.addEventListener("click", resetEdit);
 
-  $("clearAll").addEventListener("click", () => {
+  $("clearAll")?.addEventListener("click", () => {
     if (!appliances.length) return notify("There are no appliances to clear.");
     if (!confirm("Remove all appliance entries?")) return;
     appliances = [];
@@ -124,7 +127,7 @@
     notify("All appliance entries cleared.");
   });
 
-  $("updateSettings").addEventListener("click", () => {
+  $("updateSettings")?.addEventListener("click", () => {
     const newTariff = Number($("tariff").value);
     const newFactor = Number($("emissionFactor").value);
     if (newTariff < 0 || newFactor < 0 || !Number.isFinite(newTariff) || !Number.isFinite(newFactor)) {
@@ -137,7 +140,7 @@
     notify("Estimate settings updated.");
   });
 
-  $("billForm").addEventListener("submit", event => {
+  $("billForm")?.addEventListener("submit", event => {
     event.preventDefault();
     const units = Number($("billUnits").value);
     const amount = Number($("billAmount").value);
@@ -145,6 +148,7 @@
     const estimate = EnergyCalculator.totals(appliances, tariff, emissionFactor);
     const difference = units - estimate.energy;
     const averageRate = units > 0 ? amount / units : 0;
+
     $("billResult").innerHTML = `
       <div class="bill-comparison"><h3>Bill comparison</h3>
         <div class="comparison-row"><span>Actual billed units</span><strong>${units.toFixed(1)} kWh</strong></div>
@@ -161,12 +165,12 @@
     link.addEventListener("click", () => {
       document.querySelectorAll(".nav-link").forEach(item => item.classList.remove("active"));
       link.classList.add("active");
-      $("sidebar").classList.remove("open");
+      $("sidebar")?.classList.remove("open");
     });
   });
-  $("menuToggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+  $("menuToggle")?.addEventListener("click", () => $("sidebar")?.classList.toggle("open"));
 
-  EnergyAPI.getHealth().then(status => {
+  EnergyAPI?.getHealth?.().then(status => {
     if (status) console.info("Connected to backend:", status);
   });
   refresh();

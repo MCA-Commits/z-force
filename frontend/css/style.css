@@ -360,7 +360,12 @@ img {
 .content-section {
     padding-top: 8px;
 }
-
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 .section-heading {
     display: flex;
     align-items: flex-end;

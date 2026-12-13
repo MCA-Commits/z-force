@@ -3,15 +3,25 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
 .venv/
 venv/
+env/
 
 # Environment variables
 .env
 .env.*
+*.local
 
-# OS / Editor
-.DS_Store
-Thumbs.db
+# Editor and OS files
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

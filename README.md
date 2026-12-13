@@ -1,18 +1,18 @@
-# 🌱 Personal Electricity Footprint Estimator
+### 🌱**Personal Carbon \& Electricity Footprint Estimator**
 
-**Live Demo:** https://mca-commits.github.io/z-force/frontend/
+Team Members :
 
-**Team Members:**
-- Abisekalathan - 26MCR004
-- Dharaneesh - 26MCR017
-- Karthekan - 26MCR041
-- Vishwanth - 26MCR117
+Abisekalathan - 26MCR004 \
+Dharaneesh - 26MCR017 \
+Karthekan - 26MCR041 \
+Vishwanth - 26MCR117 
 
----
 
-## 📌 Project Overview
+#### \## 📌Project Overview 
 
-The **Personal Electricity Footprint Estimator (EcoTrack)** is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and environmental footprint.
+The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and carbon footprint.
+
+
 
 Many households struggle to identify which appliances and daily habits contribute most to their electricity bills and environmental impact. This project addresses that problem by providing an easy-to-use calculator and electricity bill analyzer that generates meaningful insights and actionable recommendations.
 
@@ -21,71 +21,82 @@ Many households struggle to identify which appliances and daily habits contribut
 ## 🎯 Problem Statement
 
 Households want to reduce electricity expenses and environmental impact but often lack clear information about:
-- Which appliances consume the most electricity.
-- How daily appliance usage affects monthly electricity bills.
-- How much CO₂ emission is associated with their electricity consumption.
-- What changes can help reduce energy consumption and costs.
+
+\- Which appliances consume the most electricity.
+
+\- How daily appliance usage affects monthly electricity bills.
+
+\- How much carbon emission is associated with their electricity consumption.
+
+\- What changes can help reduce energy consumption and costs.
 
 ---
 
 ## 💡 Proposed Solution
 
 The application allows users to:
-- Enter electrical appliances and their daily usage hours.
-- Calculate estimated electricity consumption in kWh.
-- Estimate monthly electricity expenses.
-- Analyze electricity bill details.
-- Estimate CO₂ emissions based on electricity consumption.
-- Visualize energy usage through interactive charts.
-- Receive personalized energy-saving recommendations.
 
----
+\- Enter electrical appliances and their daily usage hours.
 
-## 🛠️ Tech Stack
+\- Calculate estimated electricity consumption in kWh.
 
-### Frontend
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
+\- Estimate monthly electricity expenses.
 
-### Backend
-- Python (Standard Library `http.server`)
+\- Analyze electricity bill details.
 
-### Data Visualization
-- Chart.js
+\- Estimate carbon emissions based on electricity consumption.
 
----
+\- Visualize energy usage through interactive charts.
 
-## 📁 Project Structure
+\- Receive personalized energy-saving recommendations.
 
-```text
-z-force/
-├── frontend/
-│   ├── index.html
-│   ├── css/
-│   │   ├── style.css
-│   │   └── responsive.css
-│   └── js/
-│       ├── api.js
-│       ├── calculator.js
-│       ├── charts.js
-│       ├── main.js
-│       └── recommendations.js
-├── backend/
-│   └── app.py
-└── README.md
-```
 
----
 
-## ✨ Key Features
+#### \## 🛠️Tech Stack
 
-- **Appliance Usage Calculator:** Estimate electricity consumption based on appliance power ratings, quantity, and usage hours.
-- **Electricity Bill Analyzer:** Compare actual billed units and amounts against appliance estimates.
-- **Monthly Cost Estimation:** Calculate approximate monthly electricity expenses using configurable tariffs.
-- **CO₂ Emissions Estimation:** Estimate monthly CO₂ emissions from electricity consumption.
-- **Interactive Dashboard:** Display energy consumption and appliance share using Chart.js charts.
-- **Energy-Saving Recommendations:** Suggest practical ways to reduce electricity usage and expenses.
+
+
+###### \### Frontend
+
+\- React.js / Vue.js
+
+\- HTML5
+
+\- CSS3
+
+\- JavaScript
+
+
+
+###### \### Backend \& Data Processing
+
+\- Python
+
+\- Pandas
+
+
+
+###### \### Data Visualization
+
+\- Chart.js
+
+
+
+###### \## ✨Key Features
+
+
+
+\- \*\*Appliance Usage Calculator:\*\* Estimate electricity consumption based on appliance power ratings and usage hours.
+
+\- \*\*Electricity Bill Analyzer:\*\* Analyze user-provided electricity bill information.
+
+\- \*\*Monthly Cost Estimation:\*\* Calculate approximate monthly electricity expenses.
+
+\- \*\*Carbon Footprint Estimation:\*\* Estimate carbon emissions from electricity consumption.
+
+\- \*\*Interactive Dashboard:\*\* Display energy consumption and costs using charts.
+
+\- \*\*Energy-Saving Recommendations:\*\* Suggest practical ways to reduce electricity usage and expenses.
 
 ---
 
@@ -106,41 +117,88 @@ z-force/
 Energy (kWh) = (Power (Watts) × Quantity × Usage Hours × Days) / 1000
 ```
 
-**Estimated Monthly Cost:**
-```text
-Monthly Cost = Monthly Energy Consumption × Electricity Tariff
-```
 
-**Estimated CO₂ Emissions:**
-```text
-CO₂ Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor
-```
 
-*Note: Electricity tariffs and grid emission factors are configurable in the Estimate Settings panel according to the user's location.*
+\*\*Estimated Monthly Cost:\*\*
 
----
 
-## 🚀 Running Locally
 
-- **Frontend:** Open `frontend/index.html` directly in any browser (or serve `frontend/` with a local static server).
-- **Backend API (optional):**
-  ```bash
-  python backend/app.py
-  ```
+`Monthly Cost = Monthly Energy Consumption × Electricity Tariff`
 
----
 
-## 🔮 Future Enhancements
 
-- Electricity bill image upload and automatic data extraction (OCR).
-- Appliance-wise energy consumption comparison over time.
-- Monthly and yearly consumption reports.
-- AI-powered energy-saving recommendations.
-- User authentication and personalized dashboards.
-- Historical electricity consumption tracking.
+\*\*Estimated Carbon Emissions:\*\*
 
----
 
-## 📄 License
+
+`Carbon Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor`
+
+
+
+\*Note: Electricity tariffs and grid emission factors should be configurable according to the user's location.\*
+
+
+
+###### \## 🚀Future Enhancements
+
+
+
+\- Electricity bill image upload and automatic data extraction.
+
+\- Appliance-wise energy consumption comparison.
+
+\- Monthly and yearly consumption reports.
+
+\- AI-powered energy-saving recommendations.
+
+\- User authentication and personalized dashboards.
+
+\- Historical electricity consumption tracking.
+
+
+
+
+
+
+
+\## 📄License
+
+
 
 This project is developed for educational and practical purposes.
+
+```
+z-force
+├─ backend
+│  └─ app.py
+├─ frontend
+│  ├─ css
+│  │  ├─ responsive.css
+│  │  └─ style.css
+│  ├─ index.html
+│  └─ js
+│     ├─ api.js
+│     ├─ calculator.js
+│     ├─ charts.js
+│     ├─ main.js
+│     └─ recommendations.js
+└─ README.md
+
+```
+
+## Running locally
+
+Start the backend from the project root:
+
+```powershell
+python backend/app.py
+```
+
+In a second terminal, serve the frontend:
+
+```powershell
+python -m http.server 8000 --directory frontend
+```
+
+Open `http://localhost:8000` in your browser. The backend API runs at
+`http://127.0.0.1:5000`.
