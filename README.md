@@ -1,4 +1,4 @@
-### 🌱**Personal Carbon \& Electricity Footprint Estimator**
+### 🌱**Personal Electricity Footprint Estimator**
 
 Team Members :
 
@@ -10,7 +10,7 @@ Vishwanth - 26MCR117
 
 #### \## 📌Project Overview 
 
-The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption and carbon footprint.
+The \*\*Personal Carbon \& Electricity Footprint Estimator\*\* is an interactive web application designed to help households understand, monitor, and reduce their electricity consumption  footprint.
 
 
 
@@ -28,7 +28,7 @@ Households want to reduce electricity expenses and environmental impact but ofte
 
 \- How daily appliance usage affects monthly electricity bills.
 
-\- How much carbon emission is associated with their electricity consumption.
+\- How much  electricity consumption.
 
 \- What changes can help reduce energy consumption and costs.
 
@@ -48,7 +48,7 @@ The application allows users to:
 
 \- Analyze electricity bill details.
 
-\- Estimate carbon emissions based on electricity consumption.
+\- Estimate  electricity consumption.
 
 \- Visualize energy usage through interactive charts.
 
@@ -61,8 +61,6 @@ The application allows users to:
 
 
 ###### \### Frontend
-
-\- React.js / Vue.js
 
 \- HTML5
 
@@ -96,7 +94,7 @@ The application allows users to:
 
 \- \*\*Monthly Cost Estimation:\*\* Calculate approximate monthly electricity expenses.
 
-\- \*\*Carbon Footprint Estimation:\*\* Estimate carbon emissions from electricity consumption.
+\- \*\*Carbon Footprint Estimation:\*\* 
 
 \- \*\*Interactive Dashboard:\*\* Display energy consumption and costs using charts.
 
@@ -142,14 +140,6 @@ The application allows users to:
 
 
 
-\*\*Estimated Carbon Emissions:\*\*
-
-
-
-`Carbon Emissions (kg CO₂) = Energy Consumption (kWh) × Grid Emission Factor`
-
-
-
 \*Note: Electricity tariffs and grid emission factors should be configurable according to the user's location.\*
 
 
@@ -169,9 +159,6 @@ The application allows users to:
 \- User authentication and personalized dashboards.
 
 \- Historical electricity consumption tracking.
-
-
-
 
 
 
